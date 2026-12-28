@@ -38,9 +38,7 @@ public class Main {
     private static void fileToConsole(Path path) {
         System.out.println("--- Fichero " + path.getFileName() + " -> consola ---");
         try (InputStream input = Files.newInputStream(path)) {
-            LoadResult data = loader.load(input);
-            data.errors().forEach(error -> System.out.println("Aviso, " + error));
-            writer.write(calculator.calculate(data), System.out);
+            process(input, System.out);
         } catch (NoSuchFileException e) {
             System.out.println("Error controlado: no existe el fichero " + e.getFile());
         } catch (IOException e) {
@@ -52,12 +50,16 @@ public class Main {
         System.out.println("--- Memoria -> fichero ---");
         try (InputStream input = new ByteArrayInputStream(IN_MEMORY.getBytes(StandardCharsets.UTF_8));
              OutputStream output = Files.newOutputStream(path)) {
-            LoadResult data = loader.load(input);
-            data.errors().forEach(error -> System.out.println("Aviso, " + error));
-            writer.write(calculator.calculate(data), output);
+            process(input, output);
             System.out.println("Resumen guardado en " + path);
         } catch (IOException e) {
             System.out.println("Error controlado: " + e.getMessage());
         }
+    }
+
+    private static void process(InputStream input, OutputStream output) throws IOException {
+        LoadResult data = loader.load(input);
+        data.errors().forEach(error -> System.out.println("Aviso, " + error));
+        writer.write(calculator.calculate(data), output);
     }
 }
