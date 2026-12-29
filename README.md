@@ -9,38 +9,48 @@ y escribir en un `OutputStream` la puntuación media por plataforma.
 - JUnit, solo para las pruebas (lo descarga Maven).
 
 ## Ejecución
-Abrir el proyecto en IntelliJ y ejecutar `Main`, o desde la terminal:
+Abrir el proyecto en IntelliJ y ejecutar `Main`, o desde la terminal de Windows
+(en Linux o Mac se usa `:` en lugar de `;`):
 
 ```
 javac -encoding UTF-8 -d out -sourcepath src/main/java src/main/java/software/ulpgc/katas/Main.java
-java -cp out software.ulpgc.katas.Main
+java -cp "out;src/main/resources" software.ulpgc.katas.Main
 ```
 
 Ejemplo de salida:
 
 ```
-Resumen por plataforma
-PC              juegos:  3   media: 91,0
-PlayStation 4   juegos:  2   media: 93,0
-Switch          juegos:  3   media: 92,3
-Xbox Series X   juegos:  2   media: 89,5
-Total de juegos: 10
-Filas descartadas: 0
+Fichero data/videojuegos.csv -> consola
+PC: 91.0
+PlayStation 4: 93.0
+Switch: 92.3
+Xbox Series X: 89.5
+Recurso /muestra.csv -> memoria
+PC: 90.5
+Switch: 83.0
+Fichero data/videojuegos_con_errores.csv -> consola
+Error: fila no válida: Fila incompleta;PC;2020
+Fichero data/no_existe.csv -> consola
+Error: no existe el fichero data/no_existe.csv
 ```
 
 ## Clases principales
 - `VideoGame`: una fila del CSV.
-- `CsvVideoGameLoader`: lee el CSV desde un `InputStream`.
+- `VideoGameLoader`: interfaz de carga desde un `InputStream`.
+- `CsvVideoGameLoader`: lee el formato CSV.
 - `SummaryCalculator`: calcula la media por plataforma.
-- `TextSummaryWriter`: escribe el resumen en un `OutputStream`.
+- `SummaryWriter`: escribe el resumen en un `OutputStream`.
 - `Main`: abre los streams y une las piezas.
 
 ## Pruebas
-`SummaryFlowTest` comprueba: fichero correcto, datos en memoria, salida a fichero,
-ruta inexistente, fichero vacío, filas mal formadas y filas reordenadas.
+`MainTest` comprueba: fichero correcto, recurso local, ruta inexistente,
+fichero vacío, fila mal formada y filas reordenadas.
 
 ## Repeticiones
+El código de cada repetición está en su etiqueta (`rep1`, `rep2`).
 - Rep 1: entrada desde fichero y memoria, salida a consola y fichero.
+- Rep 2: entrada desde fichero y recurso local, salida a consola y memoria.
+  La estructura es más sencilla que en la primera.
 
 ## Vídeo
 Pendiente.
