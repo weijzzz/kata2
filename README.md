@@ -7,14 +7,14 @@ y escribir en un `OutputStream` la puntuación media por plataforma.
 ## Requisitos
 - JDK 25 o superior.
 - JUnit, solo para las pruebas (lo descarga Maven).
+- Conexión a Internet para el ejemplo que lee desde una URL.
 
 ## Ejecución
-Abrir el proyecto en IntelliJ y ejecutar `Main`, o desde la terminal de Windows
-(en Linux o Mac se usa `:` en lugar de `;`):
+Abrir el proyecto en IntelliJ y ejecutar `Main`, o desde la terminal:
 
 ```
 javac -encoding UTF-8 -d out -sourcepath src/main/java src/main/java/software/ulpgc/katas/Main.java
-java -cp "out;src/main/resources" software.ulpgc.katas.Main
+java -cp out software.ulpgc.katas.Main
 ```
 
 Ejemplo de salida:
@@ -25,9 +25,8 @@ PC: 91.0
 PlayStation 4: 93.0
 Switch: 92.3
 Xbox Series X: 89.5
-Recurso /muestra.csv -> memoria
-PC: 90.5
-Switch: 83.0
+URL -> fichero resumen.txt
+Resumen guardado en resumen.txt
 Fichero data/videojuegos_con_errores.csv -> consola
 Error: fila no válida: Fila incompleta;PC;2020
 Fichero data/no_existe.csv -> consola
@@ -43,14 +42,16 @@ Error: no existe el fichero data/no_existe.csv
 - `Main`: abre los streams y une las piezas.
 
 ## Pruebas
-`MainTest` comprueba: fichero correcto, recurso local, ruta inexistente,
+`MainTest` comprueba: fichero correcto, lectura desde una URL, ruta inexistente,
 fichero vacío, fila mal formada y filas reordenadas.
 
 ## Repeticiones
-El código de cada repetición está en su etiqueta (`rep1`, `rep2`).
+La rama `main` contiene la versión final. El código de cada repetición está en su
+etiqueta (`rep1`, `rep2`, `rep3`).
 - Rep 1: entrada desde fichero y memoria, salida a consola y fichero.
 - Rep 2: entrada desde fichero y recurso local, salida a consola y memoria.
   La estructura es más sencilla que en la primera.
+- Rep 3: entrada desde fichero y URL, salida a consola y fichero.
 
 ## Vídeo
 Pendiente.
