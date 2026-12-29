@@ -1,18 +1,19 @@
 package software.ulpgc.katas;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
+import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 
 public class Main {
-    public static void main(String[] args) throws IOException {
+    private static final String URL = "https://raw.githubusercontent.com/weijzzz/kata2/main/data/videojuegos.csv";
+
+    public static void main(String[] args) {
         fileToConsole("data/videojuegos.csv");
-        resourceToMemory("/muestra.csv");
+        urlToFile(URL, "resumen.txt");
         fileToConsole("data/videojuegos_con_errores.csv");
         fileToConsole("data/no_existe.csv");
     }
@@ -28,13 +29,15 @@ public class Main {
         }
     }
 
-    private static void resourceToMemory(String name) throws IOException {
-        System.out.println("Recurso " + name + " -> memoria");
-        ByteArrayOutputStream output = new ByteArrayOutputStream();
-        try (InputStream input = Main.class.getResourceAsStream(name)) {
+    private static void urlToFile(String url, String path) {
+        System.out.println("URL -> fichero " + path);
+        try (InputStream input = URI.create(url).toURL().openStream();
+             OutputStream output = Files.newOutputStream(Path.of(path))) {
             process(input, output);
+            System.out.println("Resumen guardado en " + path);
+        } catch (IOException e) {
+            System.out.println("Error al leer la URL: " + e.getMessage());
         }
-        System.out.print(output.toString(StandardCharsets.UTF_8));
     }
 
     static void process(InputStream input, OutputStream output) throws IOException {

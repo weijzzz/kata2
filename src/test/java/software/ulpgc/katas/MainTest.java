@@ -25,9 +25,9 @@ class MainTest {
     }
 
     @Test
-    void localResource() throws IOException {
-        try (InputStream input = Main.class.getResourceAsStream("/muestra.csv")) {
-            assertEquals("PC: 90.5\nSwitch: 83.0\n", summary(input));
+    void url() throws IOException {
+        try (InputStream input = Path.of("data/videojuegos.csv").toUri().toURL().openStream()) {
+            assertEquals("PC: 91.0\nPlayStation 4: 93.0\nSwitch: 92.3\nXbox Series X: 89.5\n", summary(input));
         }
     }
 
